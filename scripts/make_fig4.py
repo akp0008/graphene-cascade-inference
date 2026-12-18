@@ -189,9 +189,9 @@ def main():
         ("Wong 2020 1c (low-res, AA, full/$\\nu>0$)", 1.06, 1.0081, 0.0171, 1.0353, "Same $\\hat{\\varepsilon}$=4.0, $w$=0.7"),
         ("Wong 2020 3a (Dev B, AB, $B$=0 T)", 1.05, 1.0537, 0.0106, 1.0600, "SBI: 1.060° ($\\theta_{\\mathrm{pub}}$=1.05°)"),
         ("Zhang 2026 1b (planar, phonon gap)", 1.06, 1.0201, 0.0085, 1.0601, "+QMC corr $\\rightarrow$ 1.060°"),
-        ("Zhang 2026 2c ($\\mu_{\\mathrm{int}}=\\mu-V_0\\nu$)", 1.06, 1.0248, 0.0395, 1.0600, "$V_0\\nu$-sub: 1.06° (3.6 meV)"),
-        ("Xiao 2026 $\\mu_{\\mathrm{int}}(\\nu)$ ($\\theta_{\\mathrm{pub}}$=0.98°)", 0.98, 1.0221, 0.0366, 1.0000, "$V_0\\nu$-sub: 1.00°, $\\hat{\\varepsilon}$=6.0"),
-        ("Choi 2021 4a (AB site, K-IVC)", 1.06, 1.0002, 0.0065, 1.0259, "Elec $\\nu>0$: 1.026°"),
+        ("Zhang 2026 2c ($\\mu_{\\mathrm{int}}=\\mu-V_0\\nu$)", 1.06, 1.0248, 0.0395, 1.0600, "$V_0\\nu$-aligned: 1.06° (3.6 meV)"),
+        ("Xiao 2026 $\\mu_{\\mathrm{int}}(\\nu)$ ($\\theta_{\\mathrm{pub}}$=0.98°)", 0.98, 1.0221, 0.0366, 1.0000, "$V_0\\nu$-aligned: 1.00°, $\\hat{\\varepsilon}$=6.0"),
+        ("Choi 2021 4a (AB site, WSe$_2$)", 1.06, 1.0002, 0.0065, 1.0259, "Elec $\\nu>0$: 1.026°"),
         ("Xiao 2026 QTM 4a", None, 1.0137, 0.0195, None, "$\\Delta\\theta$=0.0019° vs 4b"),
         ("Xiao 2026 QTM 4b (full / $\\nu<0$)", None, 1.0118, 0.0162, 1.0525, "Hole $\\nu<0$: 1.053°"),
         ("Oh 2021 1c (AA, $\\pm 40$ mV, full/$\\nu<0$)", 1.13, 1.0330, 0.0350, 1.0136, "Out-of-grid 1.13°"),
@@ -217,7 +217,7 @@ def main():
                 edgecolors="#0d9488",
                 lw=1.35,
                 zorder=5,
-                label="$V_0\\nu$-gauge / QMC-corr. / split $\\hat{\\theta}$" if idx_r == 1 else None,
+                label="$V_0\\nu$-aligned / QMC-corr. / split $\\hat{\\theta}$" if idx_r == 1 else None,
             )
         ax_real.text(1.155, y, note_t, va="center", ha="left", fontsize=6.7, color="#334155")
 
@@ -299,7 +299,7 @@ def main():
         vmin=-vmax_r, vmax=vmax_r, shading="nearest", rasterized=True,
     )
     ax_c3.axvline(nuis_w["dE0"], color="#334155", lw=0.7, ls="--")
-    ax_c3.set_title("Orthogonal Theory Residual\n(78.2% structured PH & gap error)", fontsize=8.3, pad=6)
+    ax_c3.set_title("Orthogonal Residual Map\n(78.2% structured mismatch)", fontsize=8.3, pad=6)
     ax_c3.set_xlabel("Bias $V_b$ (mV)")
     plt.setp(ax_c3.get_yticklabels(), visible=False)
     cbar = fig.colorbar(im_r, ax=ax_c3, fraction=0.046, pad=0.035)
@@ -317,7 +317,7 @@ def main():
         ("Wong 2020 1c (high-res, AA)", 0.025, 0.683, 0.292, "35.6%"),
         ("Wong 2020 3a (Dev B, AB, 0 T)", 0.006, 0.826, 0.168, "34.3%"),
         ("Oh 2021 1c (AA, 1.13°)", 0.002, 0.723, 0.275, "38.2%"),
-        ("Choi 2021 4a (AB, K-IVC)", 0.001, 0.703, 0.296, "43.9%"),
+        ("Choi 2021 4a (AB, WSe$_2$)", 0.001, 0.703, 0.296, "43.9%"),
         ("Zhang 2026 1b (planar phonon)", 0.001, 0.757, 0.242, "50.3%"),
         ("Xiao 2026 QTM 4a", 0.008, 0.665, 0.327, "29.5%"),
     ]
@@ -327,7 +327,7 @@ def main():
     n_sh = np.array([x[3] * 100 for x in dec_items])
 
     ax_dec.barh(yd, w_sh, color="#f59e0b", height=0.64, label="Warp tangent (<2.9%)")
-    ax_dec.barh(yd, s_sh, left=w_sh, color="#dc2626", height=0.64, alpha=0.88, label="Structured theory mismatch (66–83%)")
+    ax_dec.barh(yd, s_sh, left=w_sh, color="#dc2626", height=0.64, alpha=0.88, label="Structured residual (66–83%)")
     ax_dec.barh(yd, n_sh, left=w_sh + s_sh, color="#94a3b8", height=0.64, alpha=0.85, label="Unstructured noise / MaxEnt")
 
     for i_d, (_, _, _, _, tot_txt) in enumerate(dec_items):
@@ -338,7 +338,7 @@ def main():
     ax_dec.set_xlim(0, 119)
     ax_dec.set_ylim(-0.65, len(dec_items) + 0.55)
     ax_dec.set_xlabel("Share of post-alignment residual variance (%)   [Right: total residual / signal]")
-    ax_dec.set_title("Separation of Calibration Warps from Many-Body Discrepancies", pad=6)
+    ax_dec.set_title("Separation of Calibration Warps from Structured Residuals", pad=6)
     # Place compact horizontal legend inside top headroom of ax_dec (zero collision with top row!)
     ax_dec.legend(loc="upper left", ncol=3, frameon=True, facecolor="white", framealpha=0.95, fontsize=6.5, columnspacing=0.8)
     ax_dec.text(-0.08, 1.11, "e", transform=ax_dec.transAxes, fontsize=13, fontweight="bold", va="top")

@@ -187,27 +187,39 @@ def run_cli(
 
     samples = _load_samples(split, limit=limit)
     ids = [s["id"] for s in samples]
+    # Strip sample IDs and metadata before inference so all solvers operate strictly on raw spectral arrays
+    anon_samples = [
+        {
+            "id": f"anon_{i:04d}",
+            "bias": s["bias"],
+            "gate": s["gate"],
+            "didv": s["didv"],
+            "current": s.get("current"),
+            "meta": {},
+        }
+        for i, s in enumerate(samples)
+    ]
     bank = TheoryBank()
     target_names = bank.names
 
     t_total = 0.0
     if solver_name == "inference":
-        P, dt = _run_inference_probs(samples, bank, workers, decision_rule)
+        P, dt = _run_inference_probs(anon_samples, bank, workers, decision_rule)
         t_total = dt
     elif solver_name == "physics":
-        P, dt = _run_physics_probs(samples, target_names, workers)
+        P, dt = _run_physics_probs(anon_samples, target_names, workers)
         t_total = dt
     elif solver_name == "alternative":
-        P, dt = _run_alternative_probs(samples, target_names)
+        P, dt = _run_alternative_probs(anon_samples, target_names)
         t_total = dt
     elif solver_name == "consensus":
-        P_inf, dt_inf = _run_inference_probs(samples, bank, workers, decision_rule)
-        P_phy, dt_phy = _run_physics_probs(samples, target_names, workers)
+        P_inf, dt_inf = _run_inference_probs(anon_samples, bank, workers, decision_rule)
+        P_phy, dt_phy = _run_physics_probs(anon_samples, target_names, workers)
         prob_list = [P_inf, P_phy]
         t_total = dt_inf + dt_phy
         alt_pkl = PROJECT_ROOT / "work" / "alternative" / "sbi_solver_v2.pkl"
         if alt_pkl.exists():
-            P_alt, dt_alt = _run_alternative_probs(samples, target_names)
+            P_alt, dt_alt = _run_alternative_probs(anon_samples, target_names)
             prob_list.append(P_alt)
             t_total += dt_alt
         P = log_pool_posteriors(prob_list)

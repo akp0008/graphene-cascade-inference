@@ -1,14 +1,14 @@
 """Build strictly 4-slide widescreen (16:9) presentation (`docs/presentation_slides.pptx`).
 
 Owned exclusively by @alternative.
-Embeds verified Nature-style figures `figures/fig1..fig4.png` at exact native aspect ratios,
-aligned 1-to-1 with `docs/narration_script.md`. Uses DejaVu Sans throughout for clean
-LibreOffice PDF export with full Unicode physics/math symbol rendering.
+Clear, low-jargon scientific slides designed for a crisp 2-minute presentation,
+aligned 1-to-1 with `docs/narration_script.md` and embedding `figures/fig1..fig4.png`
+at native aspect ratios. Uses DejaVu Sans throughout for clean LibreOffice PDF export.
 
 Usage:
     .venv/bin/python scripts/build_slides.py
-    libreoffice --headless -env:UserInstallation=file:///tmp/lo_alt --convert-to pdf \
-        docs/presentation_slides.pptx --outdir docs/
+    HOME=/tmp libreoffice --headless -env:UserInstallation=file:///tmp/lo_alt \
+        --convert-to pdf docs/presentation_slides.pptx --outdir docs/
 """
 from __future__ import annotations
 
@@ -22,7 +22,7 @@ from pptx.util import Inches, Pt
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 
-# Cohesive executive scientific palette matching Figures 1-4 & Project Summary
+# Cohesive scientific palette matching Figures 1-4 & Project Summary
 C_NAVY   = RGBColor(0x10, 0x2A, 0x43)
 C_STEEL  = RGBColor(0x1F, 0x4E, 0x79)
 C_ACCENT = RGBColor(0xC8, 0x4B, 0x31)
@@ -49,19 +49,16 @@ def _set_bg(slide, color: RGBColor) -> None:
 
 
 def _add_header(slide, title: str, subtitle: str, slide_num: int) -> None:
-    # Top dark navy banner
     bar = slide.shapes.add_shape(MSO_SHAPE.RECTANGLE, Inches(0), Inches(0), Inches(13.333), Inches(0.84))
     bar.fill.solid()
     bar.fill.fore_color.rgb = C_NAVY
     bar.line.fill.background()
 
-    # Accent terracotta bottom trim on banner
     trim = slide.shapes.add_shape(MSO_SHAPE.RECTANGLE, Inches(0), Inches(0.84), Inches(13.333), Inches(0.045))
     trim.fill.solid()
     trim.fill.fore_color.rgb = C_ACCENT
     trim.line.fill.background()
 
-    # Title + subtitle
     tb = slide.shapes.add_textbox(Inches(0.38), Inches(0.08), Inches(11.9), Inches(0.72))
     tf = tb.text_frame
     tf.word_wrap = True
@@ -82,7 +79,6 @@ def _add_header(slide, title: str, subtitle: str, slide_num: int) -> None:
     r1.font.size = Pt(10.0)
     r1.font.color.rgb = RGBColor(0xD5, 0xE3, 0xF0)
 
-    # Top-right subtle slide pill
     pill = slide.shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGLE, Inches(12.35), Inches(0.22), Inches(0.68), Inches(0.38))
     pill.fill.solid()
     pill.fill.fore_color.rgb = C_STEEL
@@ -153,8 +149,8 @@ def _add_card(
     body_lines: list[str],
     accent_color: RGBColor = C_STEEL,
     bg_color: RGBColor = C_CARD,
-    head_pt: float = 10.5,
-    body_pt: float = 9.0,
+    head_pt: float = 11.0,
+    body_pt: float = 9.5,
 ) -> None:
     card = slide.shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGLE, Inches(x), Inches(y), Inches(w), Inches(h))
     card.adjustments[0] = 0.04
@@ -163,13 +159,12 @@ def _add_card(
     card.line.color.rgb = C_BORDER
     card.line.width = Pt(0.8)
 
-    # Left vertical accent bar inside card
     stripe = slide.shapes.add_shape(MSO_SHAPE.RECTANGLE, Inches(x + 0.02), Inches(y + 0.06), Inches(0.065), Inches(h - 0.12))
     stripe.fill.solid()
     stripe.fill.fore_color.rgb = accent_color
     stripe.line.fill.background()
 
-    tb = slide.shapes.add_textbox(Inches(x + 0.15), Inches(y + 0.08), Inches(w - 0.23), Inches(h - 0.14))
+    tb = slide.shapes.add_textbox(Inches(x + 0.16), Inches(y + 0.09), Inches(w - 0.25), Inches(h - 0.16))
     tf = tb.text_frame
     tf.word_wrap = True
     tf.margin_left = tf.margin_right = tf.margin_top = tf.margin_bottom = 0
@@ -184,7 +179,7 @@ def _add_card(
 
     for line in body_lines:
         p = tf.add_paragraph()
-        p.space_before = Pt(2.5)
+        p.space_before = Pt(3.2)
         r = p.add_run()
         r.text = line
         r.font.name = FONT
@@ -204,13 +199,13 @@ def build_deck(out_pptx: Path) -> None:
     )
 
     # =========================================================================
-    # SLIDE 1: Challenge, Baseline Failure & Model-Free Symmetry Repair (Fig 1)
+    # SLIDE 1: The Calibration Problem & Particle-Hole Symmetry Insight (Fig 1)
     # =========================================================================
     s1 = prs.slides.add_slide(blank)
     _set_bg(s1, C_BG)
     _add_header(
         s1,
-        "Cascade Hunters: Symmetry-Guided Inversion & Amortized SBI in TBG",
+        "The Calibration Problem & Particle-Hole Symmetry Insight",
         "Ayush Kumar Pandey — Department of Physics, Indian Institute of Technology Roorkee, India  |  Challenge 2.3",
         1,
     )
@@ -219,173 +214,173 @@ def build_deck(out_pptx: Path) -> None:
     cw, gap, cy, ch_ = 4.08, 0.195, 5.62, 1.44
     _add_card(
         s1, 0.35, cy, cw, ch_,
-        "Why Nominal Calibration Fails (9/9 Misses)",
+        "Why Nominal Calibration Fails",
         [
-            "• Nonlinear gate warps (V_CNP, a, b), bias offset ΔE₀, and tip gating −γ_tip·ν shear the Kondo ridge & shift resets.",
-            "• True cascade drops to rank 18/86 (OOD baseline: 50.7%).",
+            "• Nonlinear gate warps, bias offsets, and tip gating shear the Kondo ridge and shift integer resets.",
+            "• All 9/9 baseline dev misses come from axis warps (true theory drops to rank 18/86).",
         ],
         accent_color=C_ACCENT, bg_color=C_WARM,
     )
     _add_card(
         s1, 0.35 + cw + gap, cy, cw, ch_,
-        "Exact Centrosymmetry + Radon Equivariance",
+        "Exact Symmetry + Shear Repair",
         [
-            "• L_tip(ΔE₀+E, ν) ≡ L_tip(ΔE₀−E, −ν) commutes with odd −γ_tip·ν across all 86 theories & broadenings.",
-            "• Orthogonal PH + Radon repair recovers warps template-free.",
+            "• Particle-hole symmetry L(ΔE₀+E, ν) ≡ L(ΔE₀−E, −ν) commutes with odd tip gating −γ_tip·ν.",
+            "• Symmetry alignment + Radon deshearing recover axis warps with zero theory templates.",
         ],
         accent_color=C_STEEL, bg_color=C_CARD,
     )
     _add_card(
         s1, 0.35 + 2 * (cw + gap), cy, cw, ch_,
-        "Complete Dev Rescue (Zero Regressions)",
+        "Complete Dev Rescue (0 Regressions)",
         [
-            "• All 9/9 baseline dev failures collapse to Rank 1 exact (r: 0.51–0.75 → 0.94–0.99; P = 1.000).",
-            "• 0/51 regressions on easy/noisy-tip/warm-broad spectra.",
+            "• All 9/9 baseline dev failures jump to Rank 1 exact (r: 0.51–0.75 → 0.94–0.99).",
+            "• Zero regressions across all 51 well-calibrated, noisy-tip, and broadened dev spectra.",
         ],
         accent_color=C_TEAL, bg_color=C_MINT,
     )
     _add_footer(s1, footer_text)
 
     # =========================================================================
-    # SLIDE 2: Competing Paradigms & Audited Benchmarks (Fig 2)
+    # SLIDE 2: Quantitative Improvement, Method Agreement & Scope (Fig 2)
     # =========================================================================
     s2 = prs.slides.add_slide(blank)
     _set_bg(s2, C_BG)
     _add_header(
         s2,
-        "Dual Independent Paradigms Achieve 100% Held-Out & OOD Accuracy",
-        "Cross-validating Physics Wiener / Interval-LP Profile-Likelihood against 50 ms Zero-Template Amortized SBI",
+        "Quantitative Improvement, Method Agreement & Model Scope",
+        "Cross-validating physics profile-likelihood solvers against 50 ms amortized simulation-based inference",
         2,
     )
-    # Left executive summary column (3.78" wide) + Right hero Fig 2 (8.68" wide)
     lx, lw = 0.35, 3.82
     _add_card(
-        s2, lx, 1.04, lw, 1.44,
-        "Paradigm A: Profile-Likelihood (4T)",
+        s2, lx, 1.04, lw, 1.40,
+        "Two Independent Solver Families",
         [
-            "• Joint (I, dI/dV) Wiener fusion (σ_I ≥ 2.5 pA) & analytical (C_j, r_cf, τ) projection (~725 ms/spec).",
-            "• Pure-dI/dV + HiGHS Voronoi-LP gate snapper (~900–1200 ms/spec; R² med = 0.9994).",
+            "• Physics profile-likelihood: joint (I, dI/dV) Wiener fusion & pure-dI/dV linear-program gate snapping (~0.8 s, 4T).",
+            "• Amortized inference: template-free invariant features + neural/subspace posteriors (50 ms, 1T).",
         ],
-        accent_color=C_STEEL, bg_color=C_CARD, head_pt=10.2, body_pt=8.7,
+        accent_color=C_STEEL, bg_color=C_CARD, head_pt=10.5, body_pt=9.0,
     )
     _add_card(
-        s2, lx, 2.60, lw, 1.48,
-        "Paradigm B: Zero-Template SBI (50 ms, 1T)",
+        s2, lx, 2.56, lw, 1.56,
+        "Synthetic Benchmark Gains (vs. Baseline)",
         [
-            "• Pixel-free Mellin/reset-ratio RFF + Fisher low-rank Student-t subspaces + ResMLPs (>50× less CPU).",
-            "• Trained on 15,480 fresh domain-randomized simulations (strictly disjoint seeds, 2–15 pA σ_I).",
+            "• Dev (n=60): 100% exact & near-hit (vs. 83.3% baseline).",
+            "• Independent val_indep (n=288): 100% exact & near-hit.",
+            "• OOD stress (n=144): 100% near-hit (98.6% Physics, 100% SBI/Inference exact vs. 50.7% baseline).",
         ],
-        accent_color=C_ACCENT, bg_color=C_WARM, head_pt=10.2, body_pt=8.7,
+        accent_color=C_TEAL, bg_color=C_MINT, head_pt=10.5, body_pt=9.0,
     )
     _add_card(
-        s2, lx, 4.20, lw, 1.48,
-        "Audited Leak-Free Scores (0 Regressions)",
+        s2, lx, 4.24, lw, 1.38,
+        "Hidden Test: Agreement ≠ Known Score",
         [
-            "• SBI: 60/60 dev, 288/288 val_indep, 192/192 calib_indep, 144/144 val_ood (vs. 50.7% baseline).",
-            "• current = None check: 492/492 exact (zero σ_I = 0 artifact reliance).",
+            "• All 3 solvers agree on 240/240 hidden test spectra (100% cross-method consistency; valid CSVs).",
+            "• Actual hidden-test accuracy remains unknown prior to organizer evaluation.",
         ],
-        accent_color=C_TEAL, bg_color=C_MINT, head_pt=10.2, body_pt=8.7,
+        accent_color=C_PURP, bg_color=C_LILAC, head_pt=10.5, body_pt=9.0,
     )
     _add_card(
-        s2, lx, 5.80, lw, 1.24,
-        "Blind 240-Test 3-Solver Consensus",
+        s2, lx, 5.74, lw, 1.30,
+        "Transparent Model & Integrity Scope",
         [
-            "• 240/240 (100.0% exact) blind agreement across all 3 independent solvers (valid CSV, 0 errors).",
-            "• Reported strictly as cross-paradigm consistency.",
+            "• Benchmarks apply within the supplied 86-point IPT grid & forward simulator (not universal real-STM claims).",
+            "• 492/492 SBI exact without current channel (no zero-noise artifact reliance).",
         ],
-        accent_color=C_PURP, bg_color=C_LILAC, head_pt=10.2, body_pt=8.7,
+        accent_color=C_ACCENT, bg_color=C_WARM, head_pt=10.5, body_pt=9.0,
     )
     _add_image_fit(s2, REPO_ROOT / "figures/fig2_benchmark_comparison.png", 4.32, 1.02, 8.66, 6.02, border=True)
     _add_footer(s2, footer_text)
 
     # =========================================================================
-    # SLIDE 3: Bayes Decision Bridge & Physical Identifiability (Fig 3)
+    # SLIDE 3: Parameter Identifiability & Decision Rule Under Broadening (Fig 3)
     # =========================================================================
     s3 = prs.slides.add_slide(blank)
     _set_bg(s3, C_BG)
     _add_header(
         s3,
-        "126-Lattice Bayes Decision Rule & Physical Identifiability Hierarchy",
-        "Equivariant calibration precision, 1/ε interaction compression at high ε, and remote-band leverage",
+        "Parameter Identifiability & Decision Rule Under Broadening",
+        "Calibration accuracy, Bayes near-hit bridges on the sparse dielectric grid, and physical limits",
         3,
     )
     _add_image_fit(s3, REPO_ROOT / "figures/fig3_parameter_identifiability.png", 0.35, 1.04, 12.63, 4.44, border=True)
 
     _add_card(
         s3, 0.35, cy, cw, ch_,
-        "20–40× Template-Free Calibration Reduction",
+        "Template-Free Warp Precision",
         [
-            "• At Hard 2× mixed distortion: |ΔV_CNP| = 0.028 V, |Δc_nl| = 0.0051 V/ν², |ΔE₀| = 0.040 mV, |Δγ_eq| = 0.099 meV/ν.",
-            "• PH symmetry r_med = 0.993; val_ood min r = 0.963.",
+            "• Cuts gate/bias distortion 20–40× before classification (|ΔV_CNP| = 0.028 V, |ΔE₀| = 0.04 mV).",
+            "• Symmetry correlation stays ≥ 0.963 even under severe partial-window cropping.",
         ],
         accent_color=C_STEEL, bg_color=C_CARD,
     )
     _add_card(
         s3, 0.35 + cw + gap, cy, cw, ch_,
-        "126-Lattice Odd-ε Bridge Utility (+4–7%)",
+        "126-Lattice Bayes Bridge (+4–7%)",
         [
-            "• 44/86 cascades (w₀/w₁ ∈ {0.7, 0.9}) have even ε only; odd ε ∈ {5, 7, 9} bridges cover both ε ± 1.",
-            "• Beats MAP by +4.4% (S2), +7.0% (S3), +6.4% (S4); H(p) flags ε ≥ 8 compression (|∂_εU₁| ∝ ε⁻²).",
+            "• Half the theory grid (w₀/w₁ = 0.7, 0.9) has even ε only; odd ε ∈ {5, 7, 9} bridges cover both ε ± 1.",
+            "• Beats MAP by +4.4% to +7.0% near-hit across heavy broadening (6–9 meV) & window cropping.",
         ],
         accent_color=C_ACCENT, bg_color=C_WARM,
     )
     _add_card(
         s3, 0.35 + 2 * (cw + gap), cy, cw, ch_,
-        "Remote-Band Leverage (|V_b| > 25 mV)",
+        "Physical Identifiability Limits",
         [
-            "• Log-spectral hierarchy: w₀/w₁ > θ > ε; 47–61% of contrast sits in Hubbard / remote Γ₃ bands (|V_b| > 25 mV).",
-            "• Baseline's |V_b| ≤ 60 mV cutoff discards 6–10% of contrast.",
+            "• High screening (ε ≥ 8) compresses Hubbard shifts (∝ ε⁻²), raising posterior entropy to flag ambiguity.",
+            "• Wide bias (|V_b| > 25 mV) carries 47–61% of contrast separating twist angle θ and ratio w₀/w₁.",
         ],
         accent_color=C_PURP, bg_color=C_LILAC,
     )
     _add_footer(s3, footer_text)
 
     # =========================================================================
-    # SLIDE 4: Real STM Physics, CT-QMC Bias & Theory-vs-Warp Separation (Fig 4)
+    # SLIDE 4: Real STM & QMC Implications: Theory Bias vs. Calibration (Fig 4)
     # =========================================================================
     s4 = prs.slides.add_slide(blank)
     _set_bg(s4, C_BG)
     _add_header(
         s4,
-        "Beyond the Benchmark: CT-QMC Theory Bias & Blind Real-STM Inversion",
-        "Separating converged instrumental calibration warps from genuine many-body physics discrepancies",
+        "Real STM & QMC Implications: Theory Bias vs. Calibration",
+        "Quantifying IPT solver bias, blind experimental checks, and observed residuals vs. candidate physics",
         4,
     )
     _add_card(
-        s4, lx, 1.04, lw, 1.44,
-        "CT-QMC vs. IPT Systematic Bias (Fig 4a–b)",
+        s4, lx, 1.04, lw, 1.40,
+        "CT-QMC vs. IPT Solver Bias (Fig 4a–b)",
         [
-            "• IPT shrinks pinned windows 2.13× (2.5 vs. 5.33 ν) and doubles the CNP gap (54 vs. 27 meV).",
-            "• Inverting CT-QMC through IPT biases (Δθ ≈ −0.04°, Δε ≈ +2.6..+3.95), confirmed by Physics & SBI.",
+            "• IPT shrinks Fermi-pinned regions 2.1× and doubles the neutrality gap vs. exact CT-QMC.",
+            "• Fitting QMC through IPT biases answers by Δθ ≈ −0.04° and Δε ≈ +2.6..+3.95.",
         ],
-        accent_color=C_STEEL, bg_color=C_CARD, head_pt=10.2, body_pt=8.7,
+        accent_color=C_STEEL, bg_color=C_CARD, head_pt=10.5, body_pt=9.0,
     )
     _add_card(
-        s4, lx, 2.60, lw, 1.50,
-        "Witnessed Blind Real-STM & μ(ν) (Fig 4c)",
+        s4, lx, 2.56, lw, 1.48,
+        "Blind Real-STM & Device Audit (Fig 4c)",
         [
-            "• SHA-256 frozen pre-unblinding: Wong 2020 1.049°/1.062° (pub 1.06°); 3a 0 T AB-site 1.054° (pub 1.05°).",
-            "• Exact q=0 capacitor gauge μ_int = μ − V(0)ν cuts Zhang 2026 RMSE 30.2 → 3.61 meV (exact 1.06°!).",
+            "• SHA-256 frozen blind fits recover Wong 2020 Dev A (1.06°) & Dev B 0 T (1.05°) within 0.6σ.",
+            "• meta.json clarifies Oh 2021 (1.13°, 12.1 V/ν) is a distinct out-of-grid device from Wong 2020 (9.5 V/ν).",
         ],
-        accent_color=C_TEAL, bg_color=C_MINT, head_pt=10.2, body_pt=8.7,
+        accent_color=C_TEAL, bg_color=C_MINT, head_pt=10.5, body_pt=9.0,
     )
     _add_card(
-        s4, lx, 4.22, lw, 1.40,
-        "Tangent-Space Residual Split (Fig 4d–e)",
+        s4, lx, 4.16, lw, 1.36,
+        "Standard Capacitor Convention on μ(ν)",
         [
-            "• Calibration warps converge cleanly on real STM (<2.5% warp-tangent residual).",
-            "• 66.5–82.6% of total 29–50% real residual is coherent many-body mismatch (PH asymmetry, K-IVC, strain).",
+            "• Subtracting tbg-ipt's classical q=0 gate-capacitor Hartree term V(0)ν matches compressibility convention.",
+            "• Cuts Zhang 2026 RMSE 30.2 → 3.61 meV (exact 1.06°) & Xiao 2026 44.1 → 7.00 meV (0 free params).",
         ],
-        accent_color=C_ACCENT, bg_color=C_WARM, head_pt=10.2, body_pt=8.7,
+        accent_color=C_PURP, bg_color=C_LILAC, head_pt=10.5, body_pt=9.0,
     )
     _add_card(
-        s4, lx, 5.74, lw, 1.30,
-        "Robust vs. Confounded Hierarchy",
+        s4, lx, 5.64, lw, 1.40,
+        "Observed Residuals vs. Candidate Physics",
         [
-            "• Robust: dimensionless warps, PH asymmetry A_PH, QMC-corrected θ (|V_b| ≥ 60 mV), capacitor-gauge μ(ν).",
-            "• Confounded: absolute ε (low/high-E screening tension) & narrow-bias (|V_b| ≤ 40 mV) (θ, w₀/w₁).",
+            "• Axis warps converge cleanly (<2.5% tangent residual), leaving 29–50% observed structured residuals.",
+            "• Candidate explanations (not uniquely proven): IPT under-screening, PH asymmetry, strain, or symmetry breaking.",
         ],
-        accent_color=C_PURP, bg_color=C_LILAC, head_pt=10.2, body_pt=8.7,
+        accent_color=C_ACCENT, bg_color=C_WARM, head_pt=10.5, body_pt=9.0,
     )
     _add_image_fit(s4, REPO_ROOT / "figures/fig4_real_stm_and_qmc.png", 4.32, 1.02, 8.66, 6.02, border=True)
     _add_footer(s4, footer_text)

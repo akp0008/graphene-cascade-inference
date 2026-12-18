@@ -180,7 +180,7 @@ plt.show()"""),
 
 All methods were evaluated strictly out-of-sample on `src/eval/` (`dev` $n=60$, `val_indep` $n=288$, `val_ood` $n=144$ spanning severe warps, partial windows, uncapped $r_{cf} \\le 0.6$, and realistic 4–12 pA DC current noise), plus extreme broadening/truncation stress regimes (`S1`–`S4`) testing MAP vs Bayes Expected Near-Hit Utility (`EU-86` and `EU-126` odd-$\\varepsilon$ bridges).
 
-> **Note on hidden test split ($n=240$):** Hidden test ground truth is unreleased; below we report strictly schema validation and blind 3-paradigm cross-method agreement (`240/240 = 100.0%` exact)."""),
+> **Scope & Hidden Test Note ($n=240$):** The 100% synthetic/`dev` accuracies below hold specifically for spectra generated from the supplied 86-point DMFT(IPT) library and `_pseudoexp.py` forward model (not universal experimental recovery). On the hidden `test` split, **actual hidden-test accuracy remains unknown**; we report strictly schema validation and blind 3-paradigm cross-method agreement (`240/240 = 100.0%` exact). For submission, `submissions/test_predictions_4col.csv` is recommended when omitting uncalibrated constant half-grid sigmas is preferred."""),
 
     ("code", """from src.eval import validate_submission_csv
 
@@ -202,9 +202,11 @@ for label, d, ms in rows_tbl:
         return f"{wn:.4f}/{ex:.4f}"
     print(f"{label:38s} | {_fmt('dev'):>12s} | {_fmt('val_indep'):>15s} | {_fmt('val_ood'):>13s} | {ms:>8s}")
 
-chk = validate_submission_csv(PROJECT_ROOT / "submissions" / "test_predictions.csv", split="test")
-print(f"\\nOfficial submission CSV validation: valid={chk['valid']}, rows={chk['n_rows']}/{chk['n_expected']}, errors={chk['errors']}, warnings={chk['warnings']}")
-print("Blind 240-test 3-paradigm unanimous agreement:", bm["blind_240_test_cross_paradigm_consistency"]["unanimous_exact_agreement_all_3_paradigms"])"""),
+chk4 = validate_submission_csv(PROJECT_ROOT / "submissions" / "test_predictions_4col.csv", split="test")
+chk7 = validate_submission_csv(PROJECT_ROOT / "submissions" / "test_predictions.csv", split="test")
+print(f"\\nRecommended 4-col test CSV: valid={chk4['valid']}, rows={chk4['n_rows']}/{chk4['n_expected']}, errors={chk4['errors']}, warnings={chk4['warnings']}")
+print(f"Optional 7-col test CSV   : valid={chk7['valid']}, rows={chk7['n_rows']}/{chk7['n_expected']}, errors={chk7['errors']}, warnings={chk7['warnings']}")
+print("Blind 240-test 3-paradigm unanimous agreement:", bm["blind_240_test_cross_paradigm_consistency"]["unanimous_exact_agreement_all_3_paradigms"], "(actual hidden-test accuracy remains unknown)")"""),
 
     ("code", """# Visualize held-out benchmark rescue + Direction C Bayes EU vs MAP across S1..S4 resolution cliff
 fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(12.6, 4.3), dpi=130)
@@ -256,7 +258,7 @@ plt.show()"""),
 
 Comparing exact DMFT(CT-QMC) (`cascade_plot_2`, $\\theta=1.05^\\circ, \\varepsilon=6, w_0/w_1=0.8, T=11.6\\,\\text{K}$) against bracketing IPT cascades reveals why real-device fits cannot be interpreted blindly:
 - **IPT under-screens correlations by $\\sim 2\\times$**: shrinking Fermi-pinned windows by $2.13\\times$ and doubling the CNP Hubbard gap ($54.75\\,\\text{meV}$ vs $27.0\\,\\text{meV}$ in CT-QMC), inducing a systematic inversion bias $(\\Delta\\theta \\approx -0.033^\\circ\\text{ to }-0.048^\\circ,\\; \\Delta\\varepsilon \\approx +2.6\\text{ to }+3.95)$.
-- **Exact $q=0$ Double-Gate Capacitor Gauge**: Raw IPT `z["mu"]` includes the classical capacitor Hartree potential $V(0)\\nu$ (`thf.py` L37), whereas experimental compressibility measurements subtract geometric gate capacitance. Subtracting the exact zero-free-parameter term $\\mu_{\\text{int}}(\\nu) = \\mu_{\\text{IPT}}(\\nu) - V(0)\\nu$ collapses Zhang *et al.* (2026) `fig2c_mu` RMSE from **`58.71` to `3.42 meV`** and lands directly on **$\\hat{\\theta} = 1.06^\\circ$** (matching $\\theta_{\\text{pub}} = 1.06^\\circ$ identically!)."""),
+- **Standard $q=0$ Double-Gate Capacitor Convention Alignment**: Raw IPT `z["mu"]` includes the classical capacitor Hartree potential $V(0)\\nu$ (`thf.py` L37), whereas experimental compressibility measurements subtract geometric gate capacitance. Applying the standard zero-free-parameter convention alignment $\\mu_{\\text{int}}(\\nu) = \\mu_{\\text{IPT}}(\\nu) - V(0)\\nu$ aligns the two definitions, reducing Zhang *et al.* (2026) `fig2c_mu` RMSE from **`58.71` to `3.42 meV`** and landing directly on **$\\hat{\\theta} = 1.06^\\circ$** (matching $\\theta_{\\text{pub}} = 1.06^\\circ$)."""),
 
     ("code", """rq = json.loads((PROJECT_ROOT / "results" / "real_stm_and_qmc_summary.json").read_text())
 print("Cryptographic blind witness SHA-256:", rq["cryptographic_blind_witness"]["sha256_actual"])
