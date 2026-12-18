@@ -1,0 +1,22 @@
+# Large datasets, upstream reference clones, virtualenvs, and heavy scratch caches
+data/
+upstream/
+.venv/
+work/
+
+# Python caches and build artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.mypy_cache/
+
+# Heavy binary artifacts (keep lightweight figures, PDFs, CSVs, JSONs, notebooks)
+*.pkl
+*.npz
+*.npy
+.ipynb_checkpoints/
+.DS_Store

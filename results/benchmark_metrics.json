@@ -1,0 +1,954 @@
+{
+  "note": "All metrics on dev (n=60), val_indep (n=288), and val_ood (n=144) are strictly held-out evaluations via src/eval/evaluate.py. Hidden test (n=240) ground truth is not available; the test section reports only blind cross-paradigm prediction agreement and schema validation.",
+  "dataset_revisions": {
+    "hf_repo": "omniscale-ai/cascade-hunters",
+    "hf_commit_sha": "1f0c22f34ede1c57dea3ca6ab28fa1e456cfeefc",
+    "upstream_cascade_hunters_sha": "8939a6f1ddae4e637b2b1c8d1a9452294f72674d",
+    "upstream_tbg_ipt_sha": "ea4a28b4cfeaff84fa19352f3bb5585b1ad4229a"
+  },
+  "official_baseline": {
+    "dev": {
+      "n": 60,
+      "weighted_near_hit": 0.8333,
+      "unweighted_near_hit": 0.85,
+      "unweighted_exact_hit": 0.7167,
+      "mae_theta_deg": 0.01,
+      "mae_eps": 0.05,
+      "w0w1_acc": 0.9333,
+      "joint_2sigma_coverage": null,
+      "ms_per_spectrum": null,
+      "by_profile": {
+        "miscalibrated": {
+          "n": 17,
+          "weighted_near": 0.6364,
+          "exact": 0.5294
+        },
+        "mixed": {
+          "n": 13,
+          "weighted_near": 0.7037,
+          "exact": 0.3846
+        },
+        "noisy-tip": {
+          "n": 18,
+          "weighted_near": 1.0,
+          "exact": 0.9444
+        },
+        "warm-broad": {
+          "n": 12,
+          "weighted_near": 1.0,
+          "exact": 1.0
+        }
+      }
+    },
+    "calib_indep": {
+      "n": 192,
+      "weighted_near_hit": 0.8281,
+      "unweighted_near_hit": 0.875,
+      "unweighted_exact_hit": 0.7448,
+      "mae_theta_deg": 0.00844,
+      "mae_eps": 0.0625,
+      "w0w1_acc": 0.9531,
+      "joint_2sigma_coverage": null,
+      "ms_per_spectrum": null,
+      "by_profile": {
+        "miscalibrated": {
+          "n": 48,
+          "weighted_near": 0.625,
+          "exact": 0.4583
+        },
+        "mixed": {
+          "n": 48,
+          "weighted_near": 0.6875,
+          "exact": 0.6042
+        },
+        "noisy-tip": {
+          "n": 48,
+          "weighted_near": 1.0,
+          "exact": 0.9375
+        },
+        "warm-broad": {
+          "n": 48,
+          "weighted_near": 1.0,
+          "exact": 0.9792
+        }
+      }
+    },
+    "val_indep": {
+      "n": 288,
+      "weighted_near_hit": 0.849,
+      "unweighted_near_hit": 0.8924,
+      "unweighted_exact_hit": 0.7292,
+      "mae_theta_deg": 0.00826,
+      "mae_eps": 0.0694,
+      "w0w1_acc": 0.9583,
+      "joint_2sigma_coverage": null,
+      "ms_per_spectrum": null,
+      "by_profile": {
+        "miscalibrated": {
+          "n": 72,
+          "weighted_near": 0.6806,
+          "exact": 0.5278
+        },
+        "mixed": {
+          "n": 72,
+          "weighted_near": 0.7361,
+          "exact": 0.4722
+        },
+        "noisy-tip": {
+          "n": 72,
+          "weighted_near": 0.9792,
+          "exact": 0.9167
+        },
+        "warm-broad": {
+          "n": 72,
+          "weighted_near": 1.0,
+          "exact": 1.0
+        }
+      }
+    },
+    "val_ood": {
+      "n": 144,
+      "weighted_near_hit": 0.5069,
+      "unweighted_near_hit": 0.5556,
+      "unweighted_exact_hit": 0.3056,
+      "mae_theta_deg": 0.02528,
+      "mae_eps": 0.3542,
+      "w0w1_acc": 0.7986,
+      "joint_2sigma_coverage": null,
+      "ms_per_spectrum": null,
+      "by_profile": {
+        "ood-heavy-tip-broad": {
+          "n": 48,
+          "weighted_near": 0.6042,
+          "exact": 0.3125
+        },
+        "ood-partial-window": {
+          "n": 48,
+          "weighted_near": 0.6354,
+          "exact": 0.4792
+        },
+        "ood-severe-warp": {
+          "n": 48,
+          "weighted_near": 0.2812,
+          "exact": 0.125
+        }
+      }
+    }
+  },
+  "inference_v2_pure_didv_voronoi_lp": {
+    "calib_indep": {
+      "n": 192,
+      "weighted_near_hit": 1.0,
+      "unweighted_near_hit": 1.0,
+      "unweighted_exact_hit": 1.0,
+      "mae_theta_deg": 0.0,
+      "mae_eps": 0.0,
+      "w0w1_acc": 1.0,
+      "joint_2sigma_coverage": 1.0,
+      "ms_per_spectrum": 1188.96,
+      "by_profile": {
+        "miscalibrated": {
+          "n": 48,
+          "weighted_near": 1.0,
+          "exact": 1.0
+        },
+        "mixed": {
+          "n": 48,
+          "weighted_near": 1.0,
+          "exact": 1.0
+        },
+        "noisy-tip": {
+          "n": 48,
+          "weighted_near": 1.0,
+          "exact": 1.0
+        },
+        "warm-broad": {
+          "n": 48,
+          "weighted_near": 1.0,
+          "exact": 1.0
+        }
+      }
+    },
+    "dev": {
+      "n": 60,
+      "weighted_near_hit": 1.0,
+      "unweighted_near_hit": 1.0,
+      "unweighted_exact_hit": 1.0,
+      "mae_theta_deg": 0.0,
+      "mae_eps": 0.0,
+      "w0w1_acc": 1.0,
+      "joint_2sigma_coverage": 1.0,
+      "ms_per_spectrum": 1281.63,
+      "by_profile": {
+        "miscalibrated": {
+          "n": 17,
+          "weighted_near": 1.0,
+          "exact": 1.0
+        },
+        "mixed": {
+          "n": 13,
+          "weighted_near": 1.0,
+          "exact": 1.0
+        },
+        "noisy-tip": {
+          "n": 18,
+          "weighted_near": 1.0,
+          "exact": 1.0
+        },
+        "warm-broad": {
+          "n": 12,
+          "weighted_near": 1.0,
+          "exact": 1.0
+        }
+      }
+    },
+    "val_indep": {
+      "n": 288,
+      "weighted_near_hit": 1.0,
+      "unweighted_near_hit": 1.0,
+      "unweighted_exact_hit": 1.0,
+      "mae_theta_deg": 0.0,
+      "mae_eps": 0.0,
+      "w0w1_acc": 1.0,
+      "joint_2sigma_coverage": 1.0,
+      "ms_per_spectrum": 1179.32,
+      "by_profile": {
+        "miscalibrated": {
+          "n": 72,
+          "weighted_near": 1.0,
+          "exact": 1.0
+        },
+        "mixed": {
+          "n": 72,
+          "weighted_near": 1.0,
+          "exact": 1.0
+        },
+        "noisy-tip": {
+          "n": 72,
+          "weighted_near": 1.0,
+          "exact": 1.0
+        },
+        "warm-broad": {
+          "n": 72,
+          "weighted_near": 1.0,
+          "exact": 1.0
+        }
+      }
+    },
+    "val_ood": {
+      "n": 144,
+      "weighted_near_hit": 1.0,
+      "unweighted_near_hit": 1.0,
+      "unweighted_exact_hit": 1.0,
+      "mae_theta_deg": 0.0,
+      "mae_eps": 0.0,
+      "w0w1_acc": 1.0,
+      "joint_2sigma_coverage": 1.0,
+      "ms_per_spectrum": 1205.31,
+      "by_profile": {
+        "ood-heavy-tip-broad": {
+          "n": 48,
+          "weighted_near": 1.0,
+          "exact": 1.0
+        },
+        "ood-partial-window": {
+          "n": 48,
+          "weighted_near": 1.0,
+          "exact": 1.0
+        },
+        "ood-severe-warp": {
+          "n": 48,
+          "weighted_near": 1.0,
+          "exact": 1.0
+        }
+      }
+    }
+  },
+  "physics_wiener_profile_likelihood": {
+    "calib_indep": {
+      "weighted_near_hit": 0.9922,
+      "unweighted_exact_hit": 0.9948,
+      "joint_2sigma_coverage": 0.9948,
+      "ms_per_spectrum": 679.94
+    },
+    "dev": {
+      "weighted_near_hit": 1.0,
+      "unweighted_exact_hit": 1.0,
+      "joint_2sigma_coverage": 1.0,
+      "ms_per_spectrum": 666.74
+    },
+    "val_indep": {
+      "weighted_near_hit": 1.0,
+      "unweighted_exact_hit": 1.0,
+      "joint_2sigma_coverage": 1.0,
+      "ms_per_spectrum": 679.48
+    },
+    "val_ood": {
+      "weighted_near_hit": 1.0,
+      "unweighted_exact_hit": 0.9861,
+      "joint_2sigma_coverage": 0.9861,
+      "ms_per_spectrum": 656.76
+    }
+  },
+  "alternative_v2_zero_template_sbi": {
+    "calib_indep": {
+      "n": 192,
+      "weighted_near_hit": 1.0,
+      "unweighted_near_hit": 1.0,
+      "unweighted_exact_hit": 1.0,
+      "mae_theta_deg": 0.0,
+      "mae_eps": 0.0,
+      "w0w1_acc": 1.0,
+      "joint_2sigma_coverage": 1.0,
+      "ms_per_spectrum": 59.6,
+      "by_profile": {
+        "miscalibrated": {
+          "n": 48,
+          "weighted_near": 1.0,
+          "exact": 1.0
+        },
+        "mixed": {
+          "n": 48,
+          "weighted_near": 1.0,
+          "exact": 1.0
+        },
+        "noisy-tip": {
+          "n": 48,
+          "weighted_near": 1.0,
+          "exact": 1.0
+        },
+        "warm-broad": {
+          "n": 48,
+          "weighted_near": 1.0,
+          "exact": 1.0
+        }
+      }
+    },
+    "dev": {
+      "n": 60,
+      "weighted_near_hit": 1.0,
+      "unweighted_near_hit": 1.0,
+      "unweighted_exact_hit": 1.0,
+      "mae_theta_deg": 0.0,
+      "mae_eps": 0.0,
+      "w0w1_acc": 1.0,
+      "joint_2sigma_coverage": 1.0,
+      "ms_per_spectrum": 49.01,
+      "by_profile": {
+        "miscalibrated": {
+          "n": 17,
+          "weighted_near": 1.0,
+          "exact": 1.0
+        },
+        "mixed": {
+          "n": 13,
+          "weighted_near": 1.0,
+          "exact": 1.0
+        },
+        "noisy-tip": {
+          "n": 18,
+          "weighted_near": 1.0,
+          "exact": 1.0
+        },
+        "warm-broad": {
+          "n": 12,
+          "weighted_near": 1.0,
+          "exact": 1.0
+        }
+      }
+    },
+    "val_indep": {
+      "n": 288,
+      "weighted_near_hit": 1.0,
+      "unweighted_near_hit": 1.0,
+      "unweighted_exact_hit": 1.0,
+      "mae_theta_deg": 0.0,
+      "mae_eps": 0.0,
+      "w0w1_acc": 1.0,
+      "joint_2sigma_coverage": 1.0,
+      "ms_per_spectrum": 49.17,
+      "by_profile": {
+        "miscalibrated": {
+          "n": 72,
+          "weighted_near": 1.0,
+          "exact": 1.0
+        },
+        "mixed": {
+          "n": 72,
+          "weighted_near": 1.0,
+          "exact": 1.0
+        },
+        "noisy-tip": {
+          "n": 72,
+          "weighted_near": 1.0,
+          "exact": 1.0
+        },
+        "warm-broad": {
+          "n": 72,
+          "weighted_near": 1.0,
+          "exact": 1.0
+        }
+      }
+    },
+    "val_ood": {
+      "n": 144,
+      "weighted_near_hit": 1.0,
+      "unweighted_near_hit": 1.0,
+      "unweighted_exact_hit": 1.0,
+      "mae_theta_deg": 0.0,
+      "mae_eps": 0.0,
+      "w0w1_acc": 1.0,
+      "joint_2sigma_coverage": 1.0,
+      "ms_per_spectrum": 57.72,
+      "by_profile": {
+        "ood-heavy-tip-broad": {
+          "n": 48,
+          "weighted_near": 1.0,
+          "exact": 1.0
+        },
+        "ood-partial-window": {
+          "n": 48,
+          "weighted_near": 1.0,
+          "exact": 1.0
+        },
+        "ood-severe-warp": {
+          "n": 48,
+          "weighted_near": 1.0,
+          "exact": 1.0
+        }
+      }
+    }
+  },
+  "consensus_3paradigm_bayesian_logpool": {
+    "test": {
+      "split": "test",
+      "n_rows": 240,
+      "agree_all_3_paradigms_exact": 240,
+      "agree_pool_vs_inf": 240,
+      "agree_pool_vs_phy": 240,
+      "agree_pool_vs_alt": 240,
+      "min_pooled_top1_prob": 1.0,
+      "median_pooled_top1_prob": 1.0,
+      "validation_7col": {
+        "valid": true,
+        "split": "test",
+        "n_rows": 240,
+        "n_expected": 240,
+        "header": [
+          "id",
+          "theta",
+          "eps",
+          "w0w1",
+          "theta_sigma",
+          "eps_sigma",
+          "w0w1_sigma"
+        ],
+        "has_uncertainties": true,
+        "errors": [],
+        "warnings": []
+      },
+      "validation_4col": {
+        "valid": true,
+        "split": "test",
+        "n_rows": 240,
+        "n_expected": 240,
+        "header": [
+          "id",
+          "theta",
+          "eps",
+          "w0w1"
+        ],
+        "has_uncertainties": false,
+        "errors": [],
+        "warnings": []
+      }
+    },
+    "dev": {
+      "split": "dev",
+      "n_rows": 60,
+      "agree_all_3_paradigms_exact": 60,
+      "agree_pool_vs_inf": 60,
+      "agree_pool_vs_phy": 60,
+      "agree_pool_vs_alt": 60,
+      "min_pooled_top1_prob": 1.0,
+      "median_pooled_top1_prob": 1.0,
+      "overall_weighted_near": 1.0,
+      "overall_unweighted_near": 1.0,
+      "overall_unweighted_exact": 1.0,
+      "coverage_2sigma": 1.0,
+      "nll": 0.0,
+      "ece_top1": 0.0
+    },
+    "val_indep": {
+      "split": "val_indep",
+      "n_rows": 288,
+      "agree_all_3_paradigms_exact": 288,
+      "agree_pool_vs_inf": 288,
+      "agree_pool_vs_phy": 288,
+      "agree_pool_vs_alt": 288,
+      "min_pooled_top1_prob": 1.0,
+      "median_pooled_top1_prob": 1.0,
+      "overall_weighted_near": 1.0,
+      "overall_unweighted_near": 1.0,
+      "overall_unweighted_exact": 1.0,
+      "coverage_2sigma": 1.0,
+      "nll": 0.0,
+      "ece_top1": 0.0
+    },
+    "val_ood": {
+      "split": "val_ood",
+      "n_rows": 144,
+      "agree_all_3_paradigms_exact": 142,
+      "agree_pool_vs_inf": 144,
+      "agree_pool_vs_phy": 142,
+      "agree_pool_vs_alt": 144,
+      "min_pooled_top1_prob": 0.999771,
+      "median_pooled_top1_prob": 1.0,
+      "overall_weighted_near": 1.0,
+      "overall_unweighted_near": 1.0,
+      "overall_unweighted_exact": 1.0,
+      "coverage_2sigma": 1.0,
+      "nll": 1.68e-06,
+      "ece_top1": 1.68e-06
+    }
+  },
+  "extreme_identifiability_stress_S1_to_S4": {
+    "S1_mixed_3.5x": {
+      "n": 344,
+      "mean_sigma_eff": 4.35,
+      "rules": {
+        "MAP": {
+          "exact": 0.9913,
+          "near": 1.0,
+          "mean_dtheta": 0.0002,
+          "mean_deps": 0.0,
+          "nll": 0.037,
+          "ece": 0.0117,
+          "cover2s": 0.9913,
+          "mean_sig_th": 0.0021,
+          "mean_sig_ep": 0.05,
+          "mean_entropy": 0.031,
+          "entropy_auroc_near_err": null,
+          "n_bridges": 0
+        },
+        "EU_86": {
+          "exact": 0.9826,
+          "near": 1.0,
+          "mean_dtheta": 0.0003,
+          "mean_deps": 0.0,
+          "nll": 0.037,
+          "ece": 0.0117,
+          "cover2s": 0.9942,
+          "mean_sig_th": 0.0022,
+          "mean_sig_ep": 0.05,
+          "mean_entropy": 0.031,
+          "entropy_auroc_near_err": null,
+          "n_bridges": 0
+        },
+        "EU_126_hyb08": {
+          "exact": 0.9884,
+          "near": 1.0,
+          "mean_dtheta": 0.0002,
+          "mean_deps": 0.0,
+          "nll": 0.037,
+          "ece": 0.0117,
+          "cover2s": 0.9913,
+          "mean_sig_th": 0.0021,
+          "mean_sig_ep": 0.05,
+          "mean_entropy": 0.031,
+          "entropy_auroc_near_err": null,
+          "n_bridges": 0
+        },
+        "EU_126_pure": {
+          "exact": 0.9797,
+          "near": 1.0,
+          "mean_dtheta": 0.0003,
+          "mean_deps": 0.009,
+          "nll": 0.037,
+          "ece": 0.0117,
+          "cover2s": 0.9884,
+          "mean_sig_th": 0.0022,
+          "mean_sig_ep": 0.054,
+          "mean_entropy": 0.031,
+          "entropy_auroc_near_err": null,
+          "n_bridges": 3
+        }
+      },
+      "degeneracy_by_eps": {
+        "low_eps_4_6": {
+          "n": 160,
+          "map_near": 1.0,
+          "eu126_near": 1.0,
+          "mean_H": 0.017
+        },
+        "high_eps_8_10": {
+          "n": 160,
+          "map_near": 1.0,
+          "eu126_near": 1.0,
+          "mean_H": 0.047
+        }
+      }
+    },
+    "S2_broad_5x": {
+      "n": 344,
+      "mean_sigma_eff": 5.97,
+      "rules": {
+        "MAP": {
+          "exact": 0.7616,
+          "near": 0.8343,
+          "mean_dtheta": 0.0104,
+          "mean_deps": 0.081,
+          "nll": 0.811,
+          "ece": 0.1031,
+          "cover2s": 0.7762,
+          "mean_sig_th": 0.0067,
+          "mean_sig_ep": 0.139,
+          "mean_entropy": 0.529,
+          "entropy_auroc_near_err": 0.8179,
+          "n_bridges": 0
+        },
+        "EU_86": {
+          "exact": 0.6192,
+          "near": 0.8779,
+          "mean_dtheta": 0.0106,
+          "mean_deps": 0.093,
+          "nll": 0.811,
+          "ece": 0.1031,
+          "cover2s": 0.8285,
+          "mean_sig_th": 0.0071,
+          "mean_sig_ep": 0.15,
+          "mean_entropy": 0.529,
+          "entropy_auroc_near_err": 0.8009,
+          "n_bridges": 0
+        },
+        "EU_126_hyb08": {
+          "exact": 0.75,
+          "near": 0.8692,
+          "mean_dtheta": 0.0091,
+          "mean_deps": 0.102,
+          "nll": 0.811,
+          "ece": 0.1031,
+          "cover2s": 0.8081,
+          "mean_sig_th": 0.0066,
+          "mean_sig_ep": 0.146,
+          "mean_entropy": 0.529,
+          "entropy_auroc_near_err": 0.7825,
+          "n_bridges": 20
+        },
+        "EU_126_pure": {
+          "exact": 0.5523,
+          "near": 0.875,
+          "mean_dtheta": 0.0105,
+          "mean_deps": 0.297,
+          "nll": 0.811,
+          "ece": 0.1031,
+          "cover2s": 0.7965,
+          "mean_sig_th": 0.0073,
+          "mean_sig_ep": 0.226,
+          "mean_entropy": 0.529,
+          "entropy_auroc_near_err": 0.8022,
+          "n_bridges": 94
+        }
+      },
+      "degeneracy_by_eps": {
+        "low_eps_4_6": {
+          "n": 160,
+          "map_near": 0.9375,
+          "eu126_near": 0.9625,
+          "mean_H": 0.401
+        },
+        "high_eps_8_10": {
+          "n": 160,
+          "map_near": 0.75,
+          "eu126_near": 0.8063,
+          "mean_H": 0.66
+        }
+      }
+    },
+    "S3_extreme_degen": {
+      "n": 430,
+      "mean_sigma_eff": 9.04,
+      "rules": {
+        "MAP": {
+          "exact": 0.1605,
+          "near": 0.2233,
+          "mean_dtheta": 0.0401,
+          "mean_deps": 0.681,
+          "nll": 5.011,
+          "ece": 0.5563,
+          "cover2s": 0.2837,
+          "mean_sig_th": 0.0079,
+          "mean_sig_ep": 0.477,
+          "mean_entropy": 0.95,
+          "entropy_auroc_near_err": 0.5541,
+          "n_bridges": 0
+        },
+        "EU_86": {
+          "exact": 0.1233,
+          "near": 0.2558,
+          "mean_dtheta": 0.035,
+          "mean_deps": 0.774,
+          "nll": 5.011,
+          "ece": 0.5563,
+          "cover2s": 0.3628,
+          "mean_sig_th": 0.0086,
+          "mean_sig_ep": 0.503,
+          "mean_entropy": 0.95,
+          "entropy_auroc_near_err": 0.5202,
+          "n_bridges": 0
+        },
+        "EU_126_hyb08": {
+          "exact": 0.1581,
+          "near": 0.2535,
+          "mean_dtheta": 0.0376,
+          "mean_deps": 0.64,
+          "nll": 5.011,
+          "ece": 0.5563,
+          "cover2s": 0.3372,
+          "mean_sig_th": 0.0081,
+          "mean_sig_ep": 0.467,
+          "mean_entropy": 0.95,
+          "entropy_auroc_near_err": 0.5154,
+          "n_bridges": 73
+        },
+        "EU_126_pure": {
+          "exact": 0.0535,
+          "near": 0.293,
+          "mean_dtheta": 0.0312,
+          "mean_deps": 0.835,
+          "nll": 5.011,
+          "ece": 0.5563,
+          "cover2s": 0.5047,
+          "mean_sig_th": 0.0108,
+          "mean_sig_ep": 0.577,
+          "mean_entropy": 0.95,
+          "entropy_auroc_near_err": 0.5583,
+          "n_bridges": 302
+        }
+      },
+      "degeneracy_by_eps": {
+        "low_eps_4_6": {
+          "n": 200,
+          "map_near": 0.385,
+          "eu126_near": 0.455,
+          "mean_H": 1.107
+        },
+        "high_eps_8_10": {
+          "n": 200,
+          "map_near": 0.075,
+          "eu126_near": 0.155,
+          "mean_H": 0.867
+        }
+      },
+      "top_degenerate_pairs": [
+        {
+          "pair": [
+            "th1.00_w0.7_xi10_eps6",
+            "th1.04_xi10_eps7"
+          ],
+          "mass": 4.9
+        },
+        {
+          "pair": [
+            "th1.00_w0.7_xi10_eps10",
+            "th1.06_w0.7_xi10_eps10"
+          ],
+          "mass": 4.886
+        },
+        {
+          "pair": [
+            "th1.00_w0.7_xi10_eps10",
+            "th1.04_w0.7_xi10_eps10"
+          ],
+          "mass": 4.861
+        },
+        {
+          "pair": [
+            "th1.00_w0.7_xi10_eps6",
+            "th1.10_xi10_eps7"
+          ],
+          "mass": 4.833
+        },
+        {
+          "pair": [
+            "th1.00_w0.7_xi10_eps10",
+            "th1.06_w0.7_xi10_eps8"
+          ],
+          "mass": 4.792
+        },
+        {
+          "pair": [
+            "th1.00_w0.7_xi10_eps6",
+            "th1.10_xi10_eps6"
+          ],
+          "mass": 4.745
+        },
+        {
+          "pair": [
+            "th1.00_w0.7_xi10_eps10",
+            "th1.08_w0.7_xi10_eps10"
+          ],
+          "mass": 4.743
+        },
+        {
+          "pair": [
+            "th1.00_w0.7_xi10_eps6",
+            "th1.02_w0.7_xi10_eps6"
+          ],
+          "mass": 4.723
+        },
+        {
+          "pair": [
+            "th1.00_w0.7_xi10_eps10",
+            "th1.10_xi10_eps10"
+          ],
+          "mass": 4.671
+        },
+        {
+          "pair": [
+            "th1.00_w0.7_xi10_eps10",
+            "th1.08_xi10_eps10"
+          ],
+          "mass": 4.629
+        }
+      ]
+    },
+    "S4_severe_trunc": {
+      "n": 344,
+      "mean_sigma_eff": 3.11,
+      "rules": {
+        "MAP": {
+          "exact": 0.2471,
+          "near": 0.5,
+          "mean_dtheta": 0.0276,
+          "mean_deps": 0.401,
+          "nll": 3.793,
+          "ece": 0.2946,
+          "cover2s": 0.436,
+          "mean_sig_th": 0.0129,
+          "mean_sig_ep": 0.349,
+          "mean_entropy": 1.529,
+          "entropy_auroc_near_err": 0.5897,
+          "n_bridges": 0
+        },
+        "EU_86": {
+          "exact": 0.2093,
+          "near": 0.5436,
+          "mean_dtheta": 0.0252,
+          "mean_deps": 0.404,
+          "nll": 3.793,
+          "ece": 0.2946,
+          "cover2s": 0.4419,
+          "mean_sig_th": 0.0126,
+          "mean_sig_ep": 0.375,
+          "mean_entropy": 1.529,
+          "entropy_auroc_near_err": 0.5651,
+          "n_bridges": 0
+        },
+        "EU_126_hyb08": {
+          "exact": 0.2093,
+          "near": 0.5349,
+          "mean_dtheta": 0.0262,
+          "mean_deps": 0.462,
+          "nll": 3.793,
+          "ece": 0.2946,
+          "cover2s": 0.4593,
+          "mean_sig_th": 0.0123,
+          "mean_sig_ep": 0.356,
+          "mean_entropy": 1.529,
+          "entropy_auroc_near_err": 0.5565,
+          "n_bridges": 43
+        },
+        "EU_126_pure": {
+          "exact": 0.1424,
+          "near": 0.564,
+          "mean_dtheta": 0.0244,
+          "mean_deps": 0.605,
+          "nll": 3.793,
+          "ece": 0.2946,
+          "cover2s": 0.4622,
+          "mean_sig_th": 0.0127,
+          "mean_sig_ep": 0.429,
+          "mean_entropy": 1.529,
+          "entropy_auroc_near_err": 0.5886,
+          "n_bridges": 102
+        }
+      },
+      "degeneracy_by_eps": {
+        "low_eps_4_6": {
+          "n": 160,
+          "map_near": 0.4625,
+          "eu126_near": 0.5687,
+          "mean_H": 1.544
+        },
+        "high_eps_8_10": {
+          "n": 160,
+          "map_near": 0.5437,
+          "eu126_near": 0.5437,
+          "mean_H": 1.396
+        }
+      }
+    }
+  },
+  "blind_240_test_cross_paradigm_consistency": {
+    "n_test_spectra": 240,
+    "unanimous_exact_agreement_all_3_paradigms": "240/240 (100.0%)",
+    "baseline_scored_against_3paradigm_consensus": [
+      {
+        "pair": "physics vs inference",
+        "n_test": 240,
+        "exact_agreement_count": 240,
+        "exact_agreement_rate": 1.0,
+        "near_compatible_count": 240,
+        "near_compatible_rate": 1.0,
+        "disagreements": []
+      },
+      {
+        "pair": "physics vs inference_v2",
+        "n_test": 240,
+        "exact_agreement_count": 240,
+        "exact_agreement_rate": 1.0,
+        "near_compatible_count": 240,
+        "near_compatible_rate": 1.0,
+        "disagreements": []
+      },
+      {
+        "pair": "physics vs alternative_v2",
+        "n_test": 240,
+        "exact_agreement_count": 240,
+        "exact_agreement_rate": 1.0,
+        "near_compatible_count": 240,
+        "near_compatible_rate": 1.0,
+        "disagreements": []
+      },
+      {
+        "pair": "inference vs alternative_v2",
+        "n_test": 240,
+        "exact_agreement_count": 240,
+        "exact_agreement_rate": 1.0,
+        "near_compatible_count": 240,
+        "near_compatible_rate": 1.0,
+        "disagreements": []
+      },
+      {
+        "pair": "inference_v2 vs alternative_v2",
+        "n_test": 240,
+        "exact_agreement_count": 240,
+        "exact_agreement_rate": 1.0,
+        "near_compatible_count": 240,
+        "near_compatible_rate": 1.0,
+        "disagreements": []
+      },
+      {
+        "pair": "inference vs inference_v2",
+        "n_test": 240,
+        "exact_agreement_count": 240,
+        "exact_agreement_rate": 1.0,
+        "near_compatible_count": 240,
+        "near_compatible_rate": 1.0,
+        "disagreements": []
+      }
+    ],
+    "disclaimer": "Blind cross-method consistency only; not an organizer-evaluated hidden-test score."
+  }
+}
